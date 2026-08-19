@@ -47,8 +47,11 @@ service firebase.storage {
     match /committees/{committeeId}/{fileName} {
       allow read: if true;
 
-      // Anyone can upload; director uid must be stamped for later deletes.
-      allow create: if hasDirectorMetadata() && ownerMetadataIsValid();
+      // Authenticated users can upload; director uid must be stamped for later deletes.
+      allow create: if request.auth != null
+        && hasDirectorMetadata()
+        && ownerMetadataIsValid()
+        && request.resource.size < 10 * 1024 * 1024;
 
       // Overwrite / metadata update: owner or committee director only.
       allow update: if canManage() && preservesOwnershipMetadata();

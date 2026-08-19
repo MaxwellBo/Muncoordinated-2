@@ -149,6 +149,8 @@ class Entry extends React.Component<EntryProps, EntryState> {
   }
 
   renderLink = (post: Link) => {
+    const safeHref = /^https?:\/\//i.test(post.url) ? post.url : '#';
+
     return (
       <Feed.Event>
         <Feed.Label icon={LINK_ICON} />
@@ -157,9 +159,9 @@ class Entry extends React.Component<EntryProps, EntryState> {
             <Feed.User><Flag name={nameToFlagCode(post.uploader)}/> {post.uploader}</Feed.User> posted a link
             <Feed.Date>{this.renderDate('Posted')}</Feed.Date>
           </Feed.Summary>
-          <Feed.Extra><a href={post.url}>{post.name || post.url}</a></Feed.Extra>
+          <Feed.Extra><a href={safeHref}>{post.name || post.url}</a></Feed.Extra>
           {/* Show the URL too if the link has name */}
-          {post.name && <Feed.Meta><a href={post.url}>{post.url}</a></Feed.Meta>}
+          {post.name && <Feed.Meta><a href={safeHref}>{post.url}</a></Feed.Meta>}
           <br />
           <Feed.Meta>
             {/* eslint-disable-next-line jsx-a11y/anchor-is-valid */}
