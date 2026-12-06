@@ -12,14 +12,20 @@ interface Props {
   error?: boolean;
   placeholder?: string;
   loading?: boolean;
+  // Whether 0 is accepted (for example, to mean unlimited)
+  allowZero?: boolean;
 }
 
 export class TimeSetter extends React.Component<Props, {}> {
-  
-  isInvalid = () => {
-    const { durationValue: n } = this.props;
 
-    return !n || isNaN(Number(n)) || Number(n) <= 0;
+  isInvalid = () => {
+    const { durationValue: n, allowZero } = this.props;
+
+    if (!n || isNaN(Number(n))) {
+      return true;
+    }
+
+    return allowZero ? Number(n) < 0 : Number(n) <= 0;
   }
 
   handleOnSet = () => {

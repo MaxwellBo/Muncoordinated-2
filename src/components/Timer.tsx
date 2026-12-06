@@ -12,6 +12,8 @@ interface Props {
   toggleKeyCode?: number;
   defaultUnit: Unit;
   defaultDuration: number;
+  // No time limit: count up from 0 instead of down, and never run over
+  unlimited?: boolean;
 }
 
 interface State {
@@ -103,7 +105,7 @@ export default class Timer extends React.Component<Props, State> {
 
       const { mute } = this.state;
 
-      if (newTimer.remaining === 0 && !mute) {
+      if (newTimer.remaining === 0 && !mute && !this.props.unlimited) {
         console.info('[BEEP] Time elapsed');
         this.playSound();
       }
@@ -233,14 +235,17 @@ export default class Timer extends React.Component<Props, State> {
   render() {
     const { setUnit, setDuration } = this;
     const { timer, mute } = this.state;
+    const { unlimited } = this.props;
 
     const remaining = timer ? timer.remaining : DEFAULT_TIMER.remaining;
     const elapsed = timer ? timer.elapsed : DEFAULT_TIMER.elapsed;
 
-    const formatted = hhmmss(remaining);
+    const formatted = hhmmss(unlimited ? elapsed : remaining);
 
     // For use with `indicating` on `Progress`
     const percentage = (remaining / (remaining + elapsed)) * 100;
+
+    const timeUp = !unlimited && !!timer && timer.remaining === 0 && !!timer.ticking;
 
     return (
       <Segment textAlign="center" >
@@ -248,7 +253,7 @@ export default class Timer extends React.Component<Props, State> {
         <Button
           loading={!timer}
           active={timer ? !!timer.ticking : false}
-          negative={timer ? timer.remaining < 0 : false}
+          negative={!unlimited && timer ? timer.remaining < 0 : false}
           size="massive"
           onClick={() => this.localToggleTicking()}
         >
@@ -259,13 +264,15 @@ export default class Timer extends React.Component<Props, State> {
           icon
           active={!mute}
           onClick={this.toggleMute}
-          negative={timer ? timer.remaining === 0 && !!timer.ticking : false}
-          loading={timer ? timer.remaining === 0 && !!timer.ticking : false}
+          negative={timeUp}
+          loading={timeUp}
         >
           <Icon name={mute ? 'alarm mute' : 'alarm'} />
         </Button>
 
-        <Progress percent={percentage} active={false} indicating={true}/>
+        {unlimited
+          ? <Progress percent={100} active={false} label="No time limit" size="small"/>
+          : <Progress percent={percentage} active={false} indicating={true}/>}
         <Form>
           <TimeSetter
             unitValue={this.state.unitDropdown}

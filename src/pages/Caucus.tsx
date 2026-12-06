@@ -20,10 +20,10 @@ import Timer, {toggleTicking} from '../components/Timer';
 import {RouteComponentProps} from 'react-router';
 import {
   checkboxHandler,
+  clearableZeroableValidatedNumberFieldHandler,
   dropdownHandler,
   fieldHandler,
-  textAreaHandler,
-  validatedNumberFieldHandler
+  textAreaHandler
 } from '../modules/handlers';
 import {URLParameters} from '../types';
 import {NotFound} from '../components/NotFound';
@@ -33,6 +33,8 @@ import {
   CaucusID,
   CaucusStatus,
   DEFAULT_CAUCUS,
+  formatSpeakingTime,
+  isUnlimitedSpeakingTime,
   Lifecycle,
   recoverDuration,
   recoverUnit,
@@ -41,7 +43,7 @@ import {
   Stance
 } from "../models/caucus";
 import {CommitteeData, recoverCaucus, recoverMembers, recoverSettings} from "../models/committee";
-import {TimerData, Unit} from "../models/time";
+import {getSeconds, TimerData, Unit} from "../models/time";
 import {useAuthState} from "react-firebase-hooks/auth";
 import _ from "lodash";
 import {useObjectVal} from "react-firebase-hooks/database";
@@ -128,8 +130,8 @@ export function NextSpeaking(props: {
 
     const duration = recoverDuration(props.caucus);
 
-    const speakerSeconds: number = duration
-      ? duration * (recoverUnit(props.caucus) === Unit.Minutes ? 60 : 1)
+    const speakerSeconds: number = duration != null
+      ? getSeconds(duration, recoverUnit(props.caucus))
       : 60;
 
     const lifecycle: Lifecycle = {
@@ -326,7 +328,7 @@ class SpeakerFeedEntry extends React.PureComponent<{
             {data && <Flag name={nameToFlagCode(data.who)}/>}
             {data ? data.who : ''}
           </Feed.User>
-          <Feed.Date>{data ? data.duration.toString() + ' seconds' : ''}</Feed.Date>
+          <Feed.Date>{data ? formatSpeakingTime(data.duration) : ''}</Feed.Date>
         </Feed.Summary>
         <Feed.Meta>
           <Feed.Like>
@@ -466,13 +468,14 @@ function Queuer(props: {
   const setStance = (stance: Stance) => () => {
     const {caucus} = props;
 
-    const duration = Number(recoverDuration(caucus));
+    const duration = recoverDuration(caucus);
 
-    if (duration && queueMember) {
+    // 0 is a valid duration: unlimited speaking time
+    if (typeof duration === 'number' && duration >= 0 && queueMember) {
       const newEvent: SpeakerEvent = {
         who: queueMember.text,
         stance: stance,
-        duration: recoverUnit(caucus) === Unit.Minutes ? duration * 60 : duration,
+        duration: getSeconds(duration, recoverUnit(caucus)),
       };
 
       props.caucusFref.child('queue').push().set(newEvent);
@@ -484,7 +487,8 @@ function Queuer(props: {
   }
 
   const duration = recoverDuration(caucus);
-  const disableButtons = !queueMember || !duration;
+  const hasDuration = typeof duration === 'number' && duration >= 0;
+  const disableButtons = !queueMember || !hasDuration;
 
   return (
     <Segment textAlign="center">
@@ -504,10 +508,14 @@ function Queuer(props: {
           loading={!caucus}
           unitValue={recoverUnit(caucus)}
           placeholder="Speaking time"
-          durationValue={duration ? duration.toString() : undefined}
-          onDurationChange={validatedNumberFieldHandler(caucusFref, 'speakerDuration')}
+          durationValue={hasDuration ? duration.toString() : undefined}
+          onDurationChange={clearableZeroableValidatedNumberFieldHandler<CaucusData>(caucusFref, 'speakerDuration')}
           onUnitChange={dropdownHandler(caucusFref, 'speakerUnit')}
+          allowZero
         />
+        {isUnlimitedSpeakingTime(duration) && (
+          <Label pointing basic size="small">Speakers have unlimited time</Label>
+        )}
         <Form.Checkbox
           label="Delegates can queue"
           indeterminate={!caucus}
@@ -659,6 +667,9 @@ export default class Caucus extends React.Component<Props, State> {
         toggleKeyCode={83} // S - if changing this, update Help
         defaultUnit={recoverUnit(caucus)}
         defaultDuration={recoverDuration(caucus) || 60}
+        unlimited={caucus?.speaking
+          ? isUnlimitedSpeakingTime(caucus.speaking.duration)
+          : isUnlimitedSpeakingTime(recoverDuration(caucus))}
       />
     );
 

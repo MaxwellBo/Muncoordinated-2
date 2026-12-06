@@ -1,7 +1,7 @@
 import * as React from 'react';
 import firebase from 'firebase/compat/app';
 import {RouteComponentProps} from 'react-router';
-import {Button, Card, Checkbox, Container, Divider, Flag, Form, Icon, Label, Message, Popup} from 'semantic-ui-react';
+import {Button, Card, Checkbox, Container, Divider, DropdownProps, Flag, Form, Icon, Label, Message, Popup} from 'semantic-ui-react';
 import {
   checkboxHandler,
   stateDropdownHandler,
@@ -27,6 +27,8 @@ import {
   DEFAULT_COMMITTEE,
   extendModTimer,
   extendUnmodTimer,
+  GENERAL_SPEAKERS_LIST_ID,
+  openGeneralSpeakersList,
   putUnmodTimer,
   recoverCaucus,
   recoverPresentMemberOptions,
@@ -51,7 +53,9 @@ import {makeCommitteeStats} from '../modules/committee-stats';
 import {DEFAULT_MOTION, MOTION_TYPE_OPTIONS, MotionData, MotionID, MotionType, MotionVote} from "../models/motion";
 import {
   actionName,
+  allowsUnlimitedSpeakingTime,
   approvable,
+  defaultTimes,
   detailLabel,
   disruptiveness,
   hasCaucusTarget,
@@ -62,9 +66,11 @@ import {
   hasSpeakers,
   hasTextArea,
   procedural,
-  showMotionType
+  showMotionType,
+  speakersDivideCaucus
 } from "../viewmodels/motion";
-import {getSeconds, TimerData, Unit} from "../models/time";
+import {formatMinutesSeconds, getSeconds, TimerData, toDurationAndUnit, Unit} from "../models/time";
+import {MinutesSecondsSetter} from '../components/MinutesSecondsSetter';
 import {SettingsData} from "../models/settings";
 import { Helmet } from 'react-helmet';
 
@@ -154,6 +160,40 @@ export class MotionsComponent extends React.Component<Props & Hooks, State> {
     })
   }
 
+  handleTypeChange = (event: React.SyntheticEvent<HTMLElement>, data: DropdownProps): void => {
+    const type = data.value as MotionType;
+
+    this.setState(prevState => {
+      const previousType = prevState.newMotion.type;
+
+      // Switching to or from a motion with different time rules (such as the
+      // GSL's minutes and unlimited speaking time) starts from that motion's defaults
+      const times = allowsUnlimitedSpeakingTime(type) !== allowsUnlimitedSpeakingTime(previousType)
+        ? defaultTimes(type)
+        : {};
+
+      return {
+        newMotion: {
+          ...prevState.newMotion,
+          ...times,
+          type
+        }
+      };
+    });
+  }
+
+  handleSpeakingSecondsChange = (seconds: number): void => {
+    const { duration, unit } = toDurationAndUnit(seconds);
+
+    this.setState(prevState => ({
+      newMotion: {
+        ...prevState.newMotion,
+        speakerDuration: duration,
+        speakerUnit: unit
+      }
+    }));
+  }
+
   handleClearAdder = () => {
     this.setState({
       newMotion: DEFAULT_MOTION
@@ -204,6 +244,12 @@ export class MotionsComponent extends React.Component<Props & Hooks, State> {
 
       this.props.history
         .push(`/committees/${committeeID}/caucuses/${caucusRef.key}`);
+
+    } else if (motionData.type === MotionType.OpenGeneralSpeakersList) {
+      openGeneralSpeakersList(committeeID, { speakerDuration, speakerUnit, caucusDuration, caucusUnit });
+
+      this.props.history
+        .push(`/committees/${committeeID}/caucuses/${GENERAL_SPEAKERS_LIST_ID}`);
 
     }
     else if ((motionData.type === MotionType.OpenUnmoderatedCaucus || motionData.type === MotionType.AddWorkingPaper) && caucusDuration) {
@@ -424,11 +470,19 @@ export class MotionsComponent extends React.Component<Props & Hooks, State> {
       </div>
     );
 
-    const time = hasDuration(type) ?
-      hasSpeakers(type)
-        ? `${caucusDuration || 0} ${caucusUnit} / ${speakerDuration || 0} ${speakerUnit} `
-        : `${caucusDuration || 0} ${caucusUnit} `
-      : '';
+    const time = type === MotionType.OpenGeneralSpeakersList
+      ? (caucusDuration ? `${caucusDuration} ${caucusUnit} ` : '')
+      : hasDuration(type) ?
+        hasSpeakers(type)
+          ? `${caucusDuration || 0} ${caucusUnit} / ${speakerDuration || 0} ${speakerUnit} `
+          : `${caucusDuration || 0} ${caucusUnit} `
+        : '';
+
+    const speakingTime = !hasSpeakers(type) || speakerDuration == null
+      ? ''
+      : speakerDuration === 0
+        ? 'unlimited'
+        : formatMinutesSeconds(getSeconds(speakerDuration, speakerUnit));
 
     return (
       <Card
@@ -437,7 +491,7 @@ export class MotionsComponent extends React.Component<Props & Hooks, State> {
       >
         <Card.Content>
           <Card.Header>
-            {showMotionType(type, time)}
+            {showMotionType(type, time, speakingTime)}
           </Card.Header>
           <Card.Meta>
             {proposerTree}
@@ -479,7 +533,7 @@ export class MotionsComponent extends React.Component<Props & Hooks, State> {
 
     const doesNotEvenlyDivide = (caucusSeconds % speakerSeconds) !== 0;
 
-    return hasSpeakers(type) && hasDuration(type) && doesNotEvenlyDivide;
+    return speakersDivideCaucus(type) && doesNotEvenlyDivide;
   }
 
   hasIdenticalProposerSeconder = () => {
@@ -523,7 +577,15 @@ export class MotionsComponent extends React.Component<Props & Hooks, State> {
       </Form.Group>
     );
 
-    const speakerSetter = (
+    // Motions that allow unlimited speaking time set it in minutes and seconds,
+    // with 0 min 0 sec being unlimited
+    const speakerSetter = allowsUnlimitedSpeakingTime(type) ? (
+      <MinutesSecondsSetter
+        label="Speaking time"
+        seconds={getSeconds(speakerDuration ?? 0, speakerUnit)}
+        onChange={this.handleSpeakingSecondsChange}
+      />
+    ) : (
       <TimeSetter
         error={this.hasDivisiblityError()}
         unitValue={speakerUnit}
@@ -650,7 +712,7 @@ export class MotionsComponent extends React.Component<Props & Hooks, State> {
           label="Type"
           icon="search"
           options={MOTION_TYPE_OPTIONS}
-          onChange={stateDropdownHandler<Props, State>(this, 'newMotion', 'type')}
+          onChange={this.handleTypeChange}
           value={type}
         />
         {hasDetail(type) && description}

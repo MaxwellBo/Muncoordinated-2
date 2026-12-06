@@ -13,6 +13,17 @@ export function recoverDuration(caucus?: CaucusData): number | undefined {
   return caucus?.speakerDuration;
 }
 
+/**
+ * A speaking time of 0 means the speaker has no time limit.
+ */
+export function isUnlimitedSpeakingTime(duration?: number | null): boolean {
+  return duration === 0;
+}
+
+export function formatSpeakingTime(seconds: number): string {
+  return isUnlimitedSpeakingTime(seconds) ? 'Unlimited time' : `${seconds} seconds`;
+}
+
 export type CaucusID = string;
 
 export enum CaucusStatus {
@@ -126,7 +137,8 @@ export const runLifecycle = (lifecycle: Lifecycle) => {
     speaking.set(null);
 
     if (yielding) {
-      additionalYieldTime = timerData.remaining;
+      // A speaker with unlimited time (or who has run over) has none left to yield
+      additionalYieldTime = Math.max(0, timerData.remaining);
     }
 
     timer.update({
@@ -137,14 +149,19 @@ export const runLifecycle = (lifecycle: Lifecycle) => {
   } // do nothing if no-one is currently speaking
 
   if (queueHead && queueHeadData) {
+    // Unlimited speakers stay unlimited when yielded to
+    const duration = isUnlimitedSpeakingTime(queueHeadData.duration)
+      ? queueHeadData.duration
+      : queueHeadData.duration + additionalYieldTime;
+
     speaking.set({
       ...queueHeadData,
-      duration: queueHeadData.duration + additionalYieldTime
+      duration
     });
 
     timer.update({
       elapsed: 0,
-      remaining: queueHeadData.duration + additionalYieldTime, // load the appropriate time 
+      remaining: duration, // load the appropriate time
       ticking: false // and stop it
     });
 

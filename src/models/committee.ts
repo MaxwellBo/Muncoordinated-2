@@ -9,12 +9,12 @@ import {
 } from '../modules/member';
 import {logCreateMember} from '../modules/analytics';
 import _ from 'lodash';
-import {CaucusData, CaucusID, DEFAULT_CAUCUS} from "./caucus";
+import {CaucusData, CaucusID, CaucusStatus, DEFAULT_CAUCUS} from "./caucus";
 import { DEFAULT_CAUCUS_TIME_SECONDS } from './constants';
 import firebase from "firebase/compat/app";
 import {PostData, PostID} from "./post";
 import {MotionData, MotionID} from "./motion";
-import {DEFAULT_TIMER, TimerData} from "./time";
+import {DEFAULT_TIMER, getSeconds, TimerData, Unit} from "./time";
 import {ResolutionData, ResolutionID} from "./resolution";
 import {DEFAULT_SETTINGS, SettingsData} from "./settings";
 import {StrawpollData, StrawpollID} from "./strawpoll";
@@ -115,9 +115,76 @@ export interface CommitteeData {
   settings: SettingsData;
 }
 
+export const GENERAL_SPEAKERS_LIST_ID: CaucusID = 'gsl';
+
 const GENERAL_SPEAKERS_LIST: CaucusData = {
   ...DEFAULT_CAUCUS, name: 'General Speakers\' List'
 };
+
+export interface GeneralSpeakersListTimes {
+  // 0 means speakers have unlimited time
+  speakerDuration?: number | null;
+  speakerUnit: Unit;
+  caucusDuration?: number | null;
+  caucusUnit: Unit;
+}
+
+/**
+ * The General Speakers' List after a motion to open it passes: reopened, and
+ * recreated if the committee no longer has one.
+ *
+ * Times the motion set replace the list's own. A caucus time restarts the
+ * caucus timer. A speaking time applies to speakers queued from now on, and
+ * resets the speaker timer only when nobody has the floor. The current
+ * speaker, queue and history are left alone.
+ */
+export function reopenGeneralSpeakersList(
+  current: CaucusData | null | undefined,
+  times: GeneralSpeakersListTimes
+): CaucusData {
+  const { speakerDuration, speakerUnit, caucusDuration, caucusUnit } = times;
+
+  let reopened: CaucusData = {
+    ...(current ?? GENERAL_SPEAKERS_LIST),
+    status: CaucusStatus.Open
+  };
+
+  if (speakerDuration != null) {
+    reopened = {
+      ...reopened,
+      speakerDuration,
+      speakerUnit,
+      speakerTimer: reopened.speaking
+        ? reopened.speakerTimer
+        : { ...DEFAULT_TIMER, remaining: getSeconds(speakerDuration, speakerUnit) }
+    };
+  }
+
+  if (caucusDuration) {
+    reopened = {
+      ...reopened,
+      caucusTimer: { ...DEFAULT_TIMER, remaining: getSeconds(caucusDuration, caucusUnit) }
+    };
+  }
+
+  return reopened;
+}
+
+// tslint:disable-next-line
+export const openGeneralSpeakersList = (
+  committeeID: CommitteeID,
+  times: GeneralSpeakersListTimes
+): Promise<any> => {
+  return firebase.database()
+    .ref('committees')
+    .child(committeeID)
+    .child('caucuses')
+    .child(GENERAL_SPEAKERS_LIST_ID)
+    .transaction((current: CaucusData | null) =>
+      reopenGeneralSpeakersList(current, times)
+    );
+};
+
 export const DEFAULT_COMMITTEE: CommitteeData = {
   name: '',
   chair: '',
@@ -126,7 +193,7 @@ export const DEFAULT_COMMITTEE: CommitteeData = {
   creatorUid: '',
   members: {} as Record<MemberID, MemberData>,
   caucuses: {
-    'gsl': GENERAL_SPEAKERS_LIST
+    [GENERAL_SPEAKERS_LIST_ID]: GENERAL_SPEAKERS_LIST
   } as Record<string, CaucusData>,
   resolutions: {} as Record<ResolutionID, ResolutionData>,
   files: {} as Record<PostID, PostData>,
