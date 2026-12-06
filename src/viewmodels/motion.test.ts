@@ -5,10 +5,10 @@ import { GeneralSpeakersListTimes, reopenGeneralSpeakersList } from '../models/c
 import { Unit } from '../models/time';
 import {
   actionName,
-  allowsUnlimitedSpeakingTime,
   approvable,
   defaultTimes,
   hasDuration,
+  hasMinutesSecondsSpeakingTime,
   hasSpeakers,
   procedural,
   showMotionType,
@@ -33,24 +33,23 @@ describe('open general speakers\' list motion', () => {
 
   it('shows the caucus time and speaking time when they are set', () => {
     expect(showMotionType(type, '10 min ', '45 sec')).toBe('10 min general speakers\' list (45 sec speaking time)');
-    expect(showMotionType(type, '10 min ', 'unlimited')).toBe('10 min general speakers\' list (unlimited speaking time)');
     expect(showMotionType(type, '', '1 min')).toBe('Open general speakers\' list (1 min speaking time)');
     expect(showMotionType(type, '')).toBe('Open general speakers\' list');
   });
 
-  it('defaults to 10 minutes, a 1 minute speaking time, and allows unlimited', () => {
+  it('defaults to 10 minutes and a 1 minute speaking time, set in minutes and seconds', () => {
     expect(defaultTimes(type)).toEqual({
       speakerDuration: 1,
       speakerUnit: Unit.Minutes,
       caucusDuration: 10,
       caucusUnit: Unit.Minutes
     });
-    expect(allowsUnlimitedSpeakingTime(type)).toBe(true);
+    expect(hasMinutesSecondsSpeakingTime(type)).toBe(true);
   });
 
-  it('leaves moderated caucuses with their speaking time in seconds and no unlimited', () => {
+  it('leaves moderated caucuses with their speaking time as a number and unit, in seconds', () => {
     expect(defaultTimes(MotionType.OpenModeratedCaucus)).toEqual({ speakerDuration: 60, speakerUnit: Unit.Seconds });
-    expect(allowsUnlimitedSpeakingTime(MotionType.OpenModeratedCaucus)).toBe(false);
+    expect(hasMinutesSecondsSpeakingTime(MotionType.OpenModeratedCaucus)).toBe(false);
   });
 });
 
@@ -89,11 +88,11 @@ describe('reopenGeneralSpeakersList', () => {
     expect(result.speakerTimer).toEqual({ elapsed: 0, remaining: 60, ticking: false });
   });
 
-  it('sets unlimited speaking time when the motion set 0', () => {
+  it('treats a speaking time of 0 as not set', () => {
     const result = reopenGeneralSpeakersList(idleGsl, times({ speakerDuration: 0 }));
 
-    expect(result.speakerDuration).toBe(0);
-    expect(result.speakerTimer.remaining).toBe(0);
+    expect(result.speakerDuration).toBe(idleGsl.speakerDuration);
+    expect(result.speakerTimer).toEqual(idleGsl.speakerTimer);
   });
 
   it('restarts the caucus timer with the motion\'s caucus time', () => {

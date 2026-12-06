@@ -53,7 +53,7 @@ import {makeCommitteeStats} from '../modules/committee-stats';
 import {DEFAULT_MOTION, MOTION_TYPE_OPTIONS, MotionData, MotionID, MotionType, MotionVote} from "../models/motion";
 import {
   actionName,
-  allowsUnlimitedSpeakingTime,
+  hasMinutesSecondsSpeakingTime,
   approvable,
   defaultTimes,
   detailLabel,
@@ -167,8 +167,8 @@ export class MotionsComponent extends React.Component<Props & Hooks, State> {
       const previousType = prevState.newMotion.type;
 
       // Switching to or from a motion with different time rules (such as the
-      // GSL's minutes and unlimited speaking time) starts from that motion's defaults
-      const times = allowsUnlimitedSpeakingTime(type) !== allowsUnlimitedSpeakingTime(previousType)
+      // GSL's speaking time in minutes and seconds) starts from that motion's defaults
+      const times = hasMinutesSecondsSpeakingTime(type) !== hasMinutesSecondsSpeakingTime(previousType)
         ? defaultTimes(type)
         : {};
 
@@ -478,11 +478,9 @@ export class MotionsComponent extends React.Component<Props & Hooks, State> {
           : `${caucusDuration || 0} ${caucusUnit} `
         : '';
 
-    const speakingTime = !hasSpeakers(type) || speakerDuration == null
-      ? ''
-      : speakerDuration === 0
-        ? 'unlimited'
-        : formatMinutesSeconds(getSeconds(speakerDuration, speakerUnit));
+    const speakingTime = hasSpeakers(type) && speakerDuration
+      ? formatMinutesSeconds(getSeconds(speakerDuration, speakerUnit))
+      : '';
 
     return (
       <Card
@@ -536,6 +534,13 @@ export class MotionsComponent extends React.Component<Props & Hooks, State> {
     return speakersDivideCaucus(type) && doesNotEvenlyDivide;
   }
 
+  // Speaking times set in minutes and seconds can reach 0 min 0 sec
+  hasNoSpeakingTime = () => {
+    const { type, speakerDuration, speakerUnit } = this.state.newMotion;
+
+    return hasMinutesSecondsSpeakingTime(type) && getSeconds(speakerDuration ?? 0, speakerUnit) <= 0;
+  }
+
   hasIdenticalProposerSeconder = () => {
     const { proposer, seconder } = this.state.newMotion;
 
@@ -577,13 +582,12 @@ export class MotionsComponent extends React.Component<Props & Hooks, State> {
       </Form.Group>
     );
 
-    // Motions that allow unlimited speaking time set it in minutes and seconds,
-    // with 0 min 0 sec being unlimited
-    const speakerSetter = allowsUnlimitedSpeakingTime(type) ? (
+    const speakerSetter = hasMinutesSecondsSpeakingTime(type) ? (
       <MinutesSecondsSetter
         label="Speaking time"
         seconds={getSeconds(speakerDuration ?? 0, speakerUnit)}
         onChange={this.handleSpeakingSecondsChange}
+        error={this.hasNoSpeakingTime()}
       />
     ) : (
       <TimeSetter
@@ -736,6 +740,7 @@ export class MotionsComponent extends React.Component<Props & Hooks, State> {
             || !implies(hasSeconder(type), !!seconder)
             || !implies(hasCaucusTarget(type), !!caucusTarget)
             || !implies(hasResolutionTarget(type), !!resolutionTarget)
+            || this.hasNoSpeakingTime()
             || hasError
           }
           onClick={this.handlePushMotion}

@@ -122,7 +122,6 @@ const GENERAL_SPEAKERS_LIST: CaucusData = {
 };
 
 export interface GeneralSpeakersListTimes {
-  // 0 means speakers have unlimited time
   speakerDuration?: number | null;
   speakerUnit: Unit;
   caucusDuration?: number | null;
@@ -149,7 +148,7 @@ export function reopenGeneralSpeakersList(
     status: CaucusStatus.Open
   };
 
-  if (speakerDuration != null) {
+  if (speakerDuration) {
     reopened = {
       ...reopened,
       speakerDuration,

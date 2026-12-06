@@ -118,9 +118,10 @@ export const hasSpeakers = (motionType: MotionType): boolean => {
   }
 };
 /**
- * Whether a speaking time of 0 is allowed, meaning speakers have no time limit.
+ * Whether the speaking time is set in minutes and seconds, rather than as a
+ * number and a unit.
  */
-export const allowsUnlimitedSpeakingTime = (motionType: MotionType): boolean => {
+export const hasMinutesSecondsSpeakingTime = (motionType: MotionType): boolean => {
   switch (motionType) {
     case MotionType.OpenGeneralSpeakersList:
       return true;

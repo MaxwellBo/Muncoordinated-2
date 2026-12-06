@@ -6,6 +6,7 @@ interface Props {
   // The time in seconds
   seconds: number;
   onChange: (seconds: number) => void;
+  error?: boolean;
 }
 
 function wholeNumber(value: string): number {
@@ -19,7 +20,7 @@ function wholeNumber(value: string): number {
  * Seconds past 59 carry over into the minutes.
  */
 export function MinutesSecondsSetter(props: Props) {
-  const { label, seconds, onChange } = props;
+  const { label, seconds, onChange, error } = props;
 
   const minutes = Math.floor(seconds / 60);
   const remainder = seconds % 60;
@@ -31,7 +32,7 @@ export function MinutesSecondsSetter(props: Props) {
     onChange(minutes * 60 + wholeNumber(e.currentTarget.value));
 
   return (
-    <Form.Field>
+    <Form.Field error={error}>
       {label && <label>{label}</label>}
       <div style={{ display: 'flex', gap: '0.5em' }}>
         <Input
