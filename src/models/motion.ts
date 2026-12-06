@@ -9,6 +9,7 @@ export type MotionID = string;
 export enum MotionType {
   OpenUnmoderatedCaucus = 'Open Unmoderated Caucus',
   OpenModeratedCaucus = 'Open Moderated Caucus',
+  OpenGeneralSpeakersList = 'Open General Speakers\' List',
   ExtendUnmoderatedCaucus = 'Extend Unmoderated Caucus',
   ExtendModeratedCaucus = 'Extend Moderated Caucus',
   CloseModeratedCaucus = 'Close Moderated Caucus',
@@ -49,6 +50,7 @@ export interface MotionData {
 export const MOTION_TYPE_OPTIONS = [
   MotionType.OpenUnmoderatedCaucus, // implemented
   MotionType.OpenModeratedCaucus, // implemented
+  MotionType.OpenGeneralSpeakersList, // implemented
   MotionType.ExtendUnmoderatedCaucus, // partially implemented
   MotionType.ExtendModeratedCaucus, // partially implemented
   MotionType.CloseModeratedCaucus, // implemented

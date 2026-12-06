@@ -1,5 +1,6 @@
 import {MotionType} from "../models/motion";
 import {sentenceCase} from "../utils";
+import {Unit} from "../models/time";
 
 /**
  * Whether the motion is considered 'procedural' or not.
@@ -10,6 +11,7 @@ export const procedural = (motionType: MotionType): boolean => {
   switch (motionType) {
     case MotionType.OpenUnmoderatedCaucus:
     case MotionType.OpenModeratedCaucus:
+    case MotionType.OpenGeneralSpeakersList:
     case MotionType.ExtendUnmoderatedCaucus:
     case MotionType.ExtendModeratedCaucus:
     case MotionType.CloseModeratedCaucus:
@@ -29,6 +31,8 @@ export const disruptiveness = (motionType: MotionType): number => {
     case MotionType.ExtendModeratedCaucus:
     case MotionType.CloseModeratedCaucus:
       return 2;
+    case MotionType.OpenGeneralSpeakersList:
+      return 3;
     case MotionType.OpenUnmoderatedCaucus:
     case MotionType.AddWorkingPaper:
       return 4;
@@ -65,6 +69,7 @@ export const actionName = (motionType: MotionType): string => {
     case MotionType.OpenUnmoderatedCaucus:
     case MotionType.OpenDebate:
     case MotionType.OpenModeratedCaucus:
+    case MotionType.OpenGeneralSpeakersList:
       return 'Open';
     case MotionType.IntroduceDraftResolution:
     case MotionType.IntroduceAmendment:
@@ -89,6 +94,7 @@ export const approvable = (motionType: MotionType): boolean => {
   switch (motionType) {
     case MotionType.OpenModeratedCaucus:
     case MotionType.OpenUnmoderatedCaucus:
+    case MotionType.OpenGeneralSpeakersList:
     case MotionType.IntroduceDraftResolution:
     case MotionType.ExtendUnmoderatedCaucus:
     case MotionType.ExtendModeratedCaucus:
@@ -105,9 +111,55 @@ export const approvable = (motionType: MotionType): boolean => {
 export const hasSpeakers = (motionType: MotionType): boolean => {
   switch (motionType) {
     case MotionType.OpenModeratedCaucus:
+    case MotionType.OpenGeneralSpeakersList:
       return true;
     default:
       return false;
+  }
+};
+/**
+ * Whether the speaking time is set in minutes and seconds, rather than as a
+ * number and a unit.
+ */
+export const hasMinutesSecondsSpeakingTime = (motionType: MotionType): boolean => {
+  switch (motionType) {
+    case MotionType.OpenGeneralSpeakersList:
+      return true;
+    default:
+      return false;
+  }
+};
+/**
+ * Whether the caucus time must split evenly into speaking times.
+ */
+export const speakersDivideCaucus = (motionType: MotionType): boolean => {
+  switch (motionType) {
+    case MotionType.OpenModeratedCaucus:
+      return true;
+    default:
+      return false;
+  }
+};
+export interface MotionTimes {
+  speakerDuration: number;
+  speakerUnit: Unit;
+  caucusDuration?: number;
+  caucusUnit?: Unit;
+}
+/**
+ * The times a motion starts with when it is picked in the motion form.
+ */
+export const defaultTimes = (motionType: MotionType): MotionTimes => {
+  switch (motionType) {
+    case MotionType.OpenGeneralSpeakersList:
+      return {
+        speakerDuration: 1,
+        speakerUnit: Unit.Minutes,
+        caucusDuration: 10,
+        caucusUnit: Unit.Minutes
+      };
+    default:
+      return { speakerDuration: 60, speakerUnit: Unit.Seconds };
   }
 };
 export const hasSeconder = (motionType: MotionType): boolean => {
@@ -161,13 +213,14 @@ export const hasDuration = (motionType: MotionType): boolean => {
     case MotionType.ExtendModeratedCaucus:
     case MotionType.OpenModeratedCaucus:
     case MotionType.OpenUnmoderatedCaucus:
+    case MotionType.OpenGeneralSpeakersList:
     case MotionType.AddWorkingPaper:
       return true;
     default:
       return false;
   }
 };
-export const showMotionType = (motionType: MotionType, time: string): string => {
+export const showMotionType = (motionType: MotionType, time: string, speakingTime: string = ''): string => {
   switch (motionType) {
     case MotionType.ExtendUnmoderatedCaucus:
       return `Extend unmoderated caucus by ${time}`;
@@ -177,6 +230,11 @@ export const showMotionType = (motionType: MotionType, time: string): string => 
       return `${time} moderated caucus`;
     case MotionType.OpenUnmoderatedCaucus:
       return `${time} unmoderated caucus`;
+    case MotionType.OpenGeneralSpeakersList: {
+      const name = time ? `${time.trim()} general speakers' list` : 'Open general speakers\' list';
+
+      return speakingTime ? `${name} (${speakingTime} speaking time)` : name;
+    }
     default:
       return sentenceCase(motionType ?? 'Unknown type');
   }
