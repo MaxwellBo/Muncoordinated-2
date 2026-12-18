@@ -34,6 +34,7 @@ import {CommitteeShareHint} from '../components/share-hints';
 import Notifications from '../components/Notifications';
 import {DEFAULT_RESOLUTION, putResolution} from '../models/resolution';
 import ConnectionStatus from '../components/ConnectionStatus';
+import ThemeToggle from '../components/ThemeToggle';
 import {fieldHandler} from '../modules/handlers';
 import {DEFAULT_STRAWPOLL, putStrawpoll} from '../models/strawpoll';
 import Strawpoll from './Strawpoll';
@@ -294,6 +295,7 @@ function ResponsiveNav(props: ResponsiveContainerProps) {
         <Menu.Menu key="icon-submenu" position="right">
           {makeMenuIcon('Settings', 'settings')}
           {makeMenuIcon('Help', 'help')}
+          <ThemeToggle />
         </Menu.Menu>
         <Menu.Item key="login">
           <LoginModal />

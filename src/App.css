@@ -10,3 +10,18 @@
 .thirdwidth {
   width: 33%;
 }
+
+.footer-credit {
+  position: fixed;
+  bottom: 5px;
+  left: 5px;
+  background: #ffffff;
+}
+
+/* Reset native <button> styling so the theme toggle looks like the other menu items. */
+.ui.menu .item.theme-toggle {
+  border: none;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}

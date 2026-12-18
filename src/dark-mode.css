@@ -1,0 +1,1055 @@
+/*
+ * Dark mode overrides for Semantic UI.
+ *
+ * Everything is scoped under `html.dark-mode` (see src/modules/theme.ts). Semantic UI
+ * has no theme variables at runtime, so we restyle the neutral (uncoloured)
+ * variants of each component and leave coloured / inverted variants alone.
+ * Selectors use `:not(<colour list>)` where Semantic's coloured variants
+ * would otherwise lose to our higher specificity.
+ */
+
+html.dark-mode {
+  --dm-bg: #141517;
+  --dm-surface: #1e1f22;
+  --dm-surface-2: #26282b;
+  --dm-surface-3: #313338;
+  --dm-surface-4: #3b3e44;
+  --dm-border: rgba(255, 255, 255, 0.12);
+  --dm-border-strong: rgba(255, 255, 255, 0.22);
+  --dm-text: rgba(255, 255, 255, 0.87);
+  --dm-text-strong: rgba(255, 255, 255, 0.95);
+  --dm-text-muted: rgba(255, 255, 255, 0.62);
+  --dm-text-faint: rgba(255, 255, 255, 0.42);
+  --dm-link: #7ab4f5;
+  --dm-link-hover: #a3cbf9;
+  --dm-focus: #4f8fc9;
+
+  color-scheme: dark;
+  background: var(--dm-bg);
+}
+
+/* ---------- Page ---------- */
+
+html.dark-mode body {
+  background: var(--dm-bg);
+  color: var(--dm-text);
+}
+
+html.dark-mode a {
+  color: var(--dm-link);
+}
+
+html.dark-mode a:hover {
+  color: var(--dm-link-hover);
+}
+
+html.dark-mode h1,
+html.dark-mode h2,
+html.dark-mode h3,
+html.dark-mode h4,
+html.dark-mode h5 {
+  color: inherit;
+}
+
+html.dark-mode ::selection {
+  background: rgba(122, 180, 245, 0.35);
+}
+
+html.dark-mode .pushable {
+  background: var(--dm-bg);
+}
+
+html.dark-mode .pushable > .pusher {
+  background: var(--dm-bg);
+}
+
+html.dark-mode .footer-credit {
+  background: var(--dm-bg);
+  color: var(--dm-text-muted);
+}
+
+/* ---------- Segment ---------- */
+
+html.dark-mode .ui.segment:not(.basic):not(.inverted):not(.vertical),
+html.dark-mode .ui.segments:not(.basic) {
+  background: var(--dm-surface);
+  color: var(--dm-text);
+  border-color: var(--dm-border);
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+}
+
+html.dark-mode .ui.segments > .segment {
+  border-top-color: var(--dm-border);
+}
+
+html.dark-mode .ui.attached.segment:not(.basic):not(.inverted) {
+  border-color: var(--dm-border);
+}
+
+html.dark-mode .ui.vertical.segment:not(.inverted) {
+  color: inherit;
+  border-bottom-color: var(--dm-border);
+}
+
+html.dark-mode .ui.secondary.segment:not(.inverted),
+html.dark-mode .ui.placeholder.segment {
+  background: var(--dm-surface-2);
+  color: var(--dm-text);
+}
+
+html.dark-mode .ui.tertiary.segment:not(.inverted) {
+  background: var(--dm-surface-3);
+  color: var(--dm-text);
+}
+
+html.dark-mode .ui.basic.segment:not(.inverted) {
+  color: inherit;
+}
+
+html.dark-mode .ui.inverted.segment {
+  box-shadow: 0 0 0 1px var(--dm-border);
+}
+
+html.dark-mode .ui.loading.segment:before {
+  background: rgba(20, 21, 23, 0.8);
+}
+
+html.dark-mode .ui.loading.segment:after {
+  border-color: var(--dm-text-muted) var(--dm-border) var(--dm-border);
+}
+
+/* ---------- Header ---------- */
+
+html.dark-mode .ui.header {
+  color: var(--dm-text);
+}
+
+html.dark-mode .ui.header .sub.header,
+html.dark-mode .ui.header .sub.header:not(.ui) {
+  color: var(--dm-text-muted);
+}
+
+html.dark-mode .ui.dividing.header {
+  border-bottom-color: var(--dm-border);
+}
+
+/* ---------- Menu ---------- */
+
+html.dark-mode .ui.menu:not(.inverted):not(.secondary) {
+  background: var(--dm-surface);
+  border-color: var(--dm-border);
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+}
+
+html.dark-mode .ui.menu:not(.inverted) .item {
+  color: var(--dm-text);
+}
+
+html.dark-mode .ui.menu:not(.inverted):not(.secondary) .item:before {
+  background: var(--dm-border);
+}
+
+html.dark-mode .ui.menu:not(.inverted) a.item:hover,
+html.dark-mode .ui.link.menu:not(.inverted) .item:hover,
+html.dark-mode .ui.menu:not(.inverted) .link.item:hover,
+html.dark-mode .ui.menu:not(.inverted) .dropdown.item:hover,
+html.dark-mode .ui.menu:not(.inverted) button.item:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--dm-text-strong);
+}
+
+html.dark-mode .ui.menu:not(.inverted) .active.item,
+html.dark-mode .ui.menu:not(.inverted) .active.item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--dm-text-strong);
+}
+
+html.dark-mode .ui.menu:not(.inverted) .header.item {
+  color: var(--dm-text-strong);
+}
+
+html.dark-mode .ui.vertical.menu:not(.inverted) .item:before {
+  background: var(--dm-border);
+}
+
+/* Dropdown menus opened from the nav bar (Caucuses / Resolutions / Strawpolls). */
+html.dark-mode .ui.menu .ui.dropdown .menu {
+  background: var(--dm-surface-2);
+  border-color: var(--dm-border-strong);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+html.dark-mode .ui.menu .ui.dropdown .menu > .item {
+  color: var(--dm-text) !important;
+}
+
+html.dark-mode .ui.menu .ui.dropdown .menu > .item:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: var(--dm-text-strong) !important;
+}
+
+html.dark-mode .ui.menu .ui.dropdown .menu > .active.item,
+html.dark-mode .ui.menu .ui.dropdown .menu > .selected.item {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: var(--dm-text-strong) !important;
+}
+
+/* Tabs */
+html.dark-mode .ui.tabular.menu {
+  border-bottom-color: var(--dm-border-strong);
+}
+
+html.dark-mode .ui.tabular.menu .item {
+  color: var(--dm-text-muted);
+}
+
+html.dark-mode .ui.tabular.menu .active.item {
+  background: var(--dm-surface);
+  color: var(--dm-text-strong);
+  border-color: var(--dm-border-strong);
+}
+
+html.dark-mode .ui.tabular.menu .item:hover {
+  color: var(--dm-text);
+}
+
+html.dark-mode .ui.pointing.menu .active.item:after {
+  background: var(--dm-surface-2);
+  border-color: var(--dm-border);
+}
+
+html.dark-mode .ui.secondary.pointing.menu:not(.inverted) {
+  border-bottom-color: var(--dm-border-strong);
+}
+
+html.dark-mode .ui.secondary.pointing.menu:not(.inverted) .active.item {
+  border-color: var(--dm-text);
+}
+
+/* ---------- Dropdown & Select ---------- */
+
+html.dark-mode .ui.dropdown .menu {
+  background: var(--dm-surface-2);
+  border-color: var(--dm-border-strong);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+html.dark-mode .ui.dropdown .menu > .item {
+  color: var(--dm-text);
+  border-top-color: var(--dm-border);
+}
+
+html.dark-mode .ui.dropdown .menu > .item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--dm-text-strong);
+}
+
+html.dark-mode .ui.dropdown .menu .active.item {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--dm-text-strong);
+}
+
+html.dark-mode .ui.dropdown .menu .selected.item,
+html.dark-mode .ui.dropdown.selected {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--dm-text-strong);
+}
+
+html.dark-mode .ui.dropdown .menu > .header,
+html.dark-mode .ui.dropdown .menu > .message {
+  color: var(--dm-text-muted);
+}
+
+html.dark-mode .ui.dropdown .menu > .divider {
+  border-top-color: var(--dm-border);
+}
+
+html.dark-mode .ui.dropdown .menu > .item .description,
+html.dark-mode .ui.dropdown > .text > .description {
+  color: var(--dm-text-faint);
+}
+
+html.dark-mode .ui.selection.dropdown {
+  background: var(--dm-surface-2);
+  color: var(--dm-text);
+  border-color: var(--dm-border-strong);
+}
+
+html.dark-mode .ui.selection.dropdown:hover {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+html.dark-mode .ui.selection.active.dropdown,
+html.dark-mode .ui.selection.active.dropdown .menu,
+html.dark-mode .ui.selection.dropdown:focus,
+html.dark-mode .ui.selection.dropdown:focus .menu {
+  border-color: var(--dm-focus);
+}
+
+html.dark-mode .ui.selection.dropdown .menu > .item {
+  border-top-color: var(--dm-border);
+}
+
+html.dark-mode .ui.dropdown > .text,
+html.dark-mode .ui.search.dropdown > input.search {
+  color: var(--dm-text);
+}
+
+html.dark-mode .ui.default.dropdown:not(.button) > .text,
+html.dark-mode .ui.dropdown:not(.button) > .default.text,
+html.dark-mode .ui.search.dropdown > .text.filtered {
+  color: var(--dm-text-faint);
+}
+
+html.dark-mode .ui.multiple.dropdown > .label {
+  background: var(--dm-surface-4);
+  color: var(--dm-text);
+  box-shadow: 0 0 0 1px var(--dm-border-strong) inset;
+}
+
+/* ---------- Form & Input ---------- */
+
+html.dark-mode .ui.form input:not([type]),
+html.dark-mode .ui.form input[type='date'],
+html.dark-mode .ui.form input[type='datetime-local'],
+html.dark-mode .ui.form input[type='email'],
+html.dark-mode .ui.form input[type='file'],
+html.dark-mode .ui.form input[type='number'],
+html.dark-mode .ui.form input[type='password'],
+html.dark-mode .ui.form input[type='search'],
+html.dark-mode .ui.form input[type='tel'],
+html.dark-mode .ui.form input[type='text'],
+html.dark-mode .ui.form input[type='time'],
+html.dark-mode .ui.form input[type='url'],
+html.dark-mode .ui.form textarea,
+html.dark-mode .ui.input > input,
+html.dark-mode .ui.input textarea {
+  background: var(--dm-surface-2);
+  color: var(--dm-text);
+  border-color: var(--dm-border-strong);
+}
+
+html.dark-mode .ui.form input:not([type]):focus,
+html.dark-mode .ui.form input[type='email']:focus,
+html.dark-mode .ui.form input[type='number']:focus,
+html.dark-mode .ui.form input[type='password']:focus,
+html.dark-mode .ui.form input[type='search']:focus,
+html.dark-mode .ui.form input[type='text']:focus,
+html.dark-mode .ui.form input[type='url']:focus,
+html.dark-mode .ui.form textarea:focus,
+html.dark-mode .ui.input.focus > input,
+html.dark-mode .ui.input > input:focus {
+  background: var(--dm-surface-3);
+  color: var(--dm-text-strong);
+  border-color: var(--dm-focus);
+}
+
+html.dark-mode .ui.form ::placeholder,
+html.dark-mode .ui.input > input::placeholder {
+  color: var(--dm-text-faint);
+}
+
+html.dark-mode .ui.form :focus::placeholder,
+html.dark-mode .ui.input > input:focus::placeholder {
+  color: var(--dm-text-muted);
+}
+
+html.dark-mode .ui.form .field > label,
+html.dark-mode .ui.form .fields > label,
+html.dark-mode .ui.form .inline.fields > label,
+html.dark-mode .ui.form .inline.field > label,
+html.dark-mode .ui.form .inline.field > p {
+  color: var(--dm-text);
+}
+
+html.dark-mode .ui.form .disabled.field,
+html.dark-mode .ui.form .disabled.fields .field,
+html.dark-mode .ui.form .field :disabled,
+html.dark-mode .ui.disabled.input,
+html.dark-mode .ui.input:not(.disabled) input[disabled] {
+  opacity: 0.55;
+}
+
+html.dark-mode .ui.input > i.icon,
+html.dark-mode .ui.form .field i.icon {
+  color: var(--dm-text-muted);
+}
+
+/* ---------- Checkbox ---------- */
+
+html.dark-mode .ui.checkbox label,
+html.dark-mode .ui.checkbox + label,
+html.dark-mode .ui.checkbox label:hover,
+html.dark-mode .ui.checkbox input:focus ~ label {
+  color: var(--dm-text);
+}
+
+html.dark-mode .ui.checkbox input:checked ~ label,
+html.dark-mode .ui.checkbox input:checked:focus ~ label {
+  color: var(--dm-text-strong);
+}
+
+html.dark-mode .ui.checkbox:not(.toggle):not(.slider) label:before,
+html.dark-mode .ui.checkbox:not(.toggle):not(.slider) input:focus ~ label:before,
+html.dark-mode .ui.checkbox:not(.toggle):not(.slider) input:checked ~ label:before {
+  background: var(--dm-surface-2);
+  border-color: var(--dm-border-strong);
+}
+
+html.dark-mode .ui.checkbox input:checked ~ label:after,
+html.dark-mode .ui.checkbox input:checked:focus ~ label:after,
+html.dark-mode .ui.radio.checkbox input:checked ~ label:after {
+  color: var(--dm-text-strong);
+}
+
+html.dark-mode .ui.radio.checkbox input:checked ~ label:after,
+html.dark-mode .ui.radio.checkbox input:focus:checked ~ label:after {
+  background-color: var(--dm-text-strong);
+}
+
+html.dark-mode .ui.toggle.checkbox label:before,
+html.dark-mode .ui.toggle.checkbox input:focus ~ label:before,
+html.dark-mode .ui.toggle.checkbox label:hover::before {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+html.dark-mode .ui.toggle.checkbox input:checked ~ label,
+html.dark-mode .ui.toggle.checkbox input:focus:checked ~ label {
+  color: var(--dm-text-strong) !important;
+}
+
+/* ---------- Button ---------- */
+
+html.dark-mode
+  .ui.button:not(.basic):not(.inverted):not(.primary):not(.secondary):not(.positive):not(.negative):not(.red):not(.orange):not(.yellow):not(.olive):not(.green):not(.teal):not(.blue):not(.violet):not(.purple):not(.pink):not(.brown):not(.grey):not(.black) {
+  background-color: var(--dm-surface-3);
+  color: var(--dm-text);
+}
+
+html.dark-mode
+  .ui.button:not(.basic):not(.inverted):not(.primary):not(.secondary):not(.positive):not(.negative):not(.red):not(.orange):not(.yellow):not(.olive):not(.green):not(.teal):not(.blue):not(.violet):not(.purple):not(.pink):not(.brown):not(.grey):not(.black):hover,
+html.dark-mode
+  .ui.button:not(.basic):not(.inverted):not(.primary):not(.secondary):not(.positive):not(.negative):not(.red):not(.orange):not(.yellow):not(.olive):not(.green):not(.teal):not(.blue):not(.violet):not(.purple):not(.pink):not(.brown):not(.grey):not(.black):focus {
+  background-color: var(--dm-surface-4);
+  color: var(--dm-text-strong);
+}
+
+html.dark-mode
+  .ui.active.button:not(.basic):not(.inverted):not(.primary):not(.secondary):not(.positive):not(.negative):not(.red):not(.orange):not(.yellow):not(.olive):not(.green):not(.teal):not(.blue):not(.violet):not(.purple):not(.pink):not(.brown):not(.grey):not(.black) {
+  background-color: #4a4e55;
+  color: var(--dm-text-strong);
+}
+
+html.dark-mode
+  .ui.basic.button:not(.inverted):not(.primary):not(.secondary):not(.positive):not(.negative):not(.red):not(.orange):not(.yellow):not(.olive):not(.green):not(.teal):not(.blue):not(.violet):not(.purple):not(.pink):not(.brown):not(.grey):not(.black),
+html.dark-mode .ui.basic.buttons:not(.inverted) .button {
+  color: var(--dm-text-muted) !important;
+  box-shadow: 0 0 0 1px var(--dm-border-strong) inset;
+}
+
+html.dark-mode .ui.basic.buttons:not(.inverted) {
+  border-color: var(--dm-border-strong);
+}
+
+html.dark-mode
+  .ui.basic.button:not(.inverted):not(.primary):not(.secondary):not(.positive):not(.negative):not(.red):not(.orange):not(.yellow):not(.olive):not(.green):not(.teal):not(.blue):not(.violet):not(.purple):not(.pink):not(.brown):not(.grey):not(.black):hover,
+html.dark-mode
+  .ui.basic.button:not(.inverted):not(.primary):not(.secondary):not(.positive):not(.negative):not(.red):not(.orange):not(.yellow):not(.olive):not(.green):not(.teal):not(.blue):not(.violet):not(.purple):not(.pink):not(.brown):not(.grey):not(.black):focus,
+html.dark-mode .ui.basic.buttons:not(.inverted) .button:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: var(--dm-text-strong) !important;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35) inset;
+}
+
+html.dark-mode .ui.basic.active.button:not(.inverted),
+html.dark-mode .ui.basic.buttons:not(.inverted) .active.button {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: var(--dm-text-strong) !important;
+}
+
+html.dark-mode .ui.buttons .or:before {
+  background: var(--dm-surface-2);
+  color: var(--dm-text-muted);
+  box-shadow: 0 0 0 1px var(--dm-border-strong);
+}
+
+/* ---------- Label ---------- */
+
+html.dark-mode
+  .ui.label:not(.basic):not(.inverted):not(.primary):not(.secondary):not(.red):not(.orange):not(.yellow):not(.olive):not(.green):not(.teal):not(.blue):not(.violet):not(.purple):not(.pink):not(.brown):not(.grey):not(.black) {
+  background-color: var(--dm-surface-4);
+  color: var(--dm-text);
+}
+
+html.dark-mode .ui.basic.label {
+  background: transparent !important;
+}
+
+html.dark-mode
+  .ui.basic.label:not(.primary):not(.secondary):not(.red):not(.orange):not(.yellow):not(.olive):not(.green):not(.teal):not(.blue):not(.violet):not(.purple):not(.pink):not(.brown):not(.grey):not(.black) {
+  color: var(--dm-text);
+  border-color: var(--dm-border-strong);
+}
+
+html.dark-mode .ui.label > .detail {
+  opacity: 0.75;
+}
+
+html.dark-mode .ui.pointing.label:not(.basic):before {
+  background-color: inherit;
+}
+
+html.dark-mode .ui.labeled.input > .label:not(.corner) {
+  background-color: var(--dm-surface-4);
+  color: var(--dm-text);
+}
+
+/* ---------- Card ---------- */
+
+html.dark-mode .ui.card,
+html.dark-mode .ui.cards > .card {
+  background: var(--dm-surface);
+  color: var(--dm-text);
+  box-shadow: 0 0 0 1px var(--dm-border), 0 1px 3px 0 rgba(0, 0, 0, 0.5);
+}
+
+html.dark-mode .ui.card > .content,
+html.dark-mode .ui.cards > .card > .content {
+  border-top-color: var(--dm-border);
+}
+
+html.dark-mode .ui.card > .content > .header,
+html.dark-mode .ui.cards > .card > .content > .header,
+html.dark-mode .ui.card .header {
+  color: var(--dm-text-strong);
+}
+
+html.dark-mode .ui.card .meta,
+html.dark-mode .ui.cards > .card .meta {
+  color: var(--dm-text-faint);
+}
+
+html.dark-mode .ui.card > .content > .description,
+html.dark-mode .ui.cards > .card > .content > .description {
+  color: var(--dm-text-muted);
+}
+
+html.dark-mode .ui.card > .extra,
+html.dark-mode .ui.cards > .card > .extra {
+  color: var(--dm-text-faint);
+  border-top-color: var(--dm-border) !important;
+}
+
+html.dark-mode .ui.card > .extra a:not(.ui),
+html.dark-mode .ui.cards > .card > .extra a:not(.ui) {
+  color: var(--dm-text-muted);
+}
+
+/* ---------- Table ---------- */
+
+html.dark-mode .ui.table {
+  background: var(--dm-surface);
+  color: var(--dm-text);
+  border-color: var(--dm-border);
+}
+
+html.dark-mode .ui.table thead th,
+html.dark-mode .ui.table tfoot th {
+  background: var(--dm-surface-2);
+  color: var(--dm-text);
+  border-color: var(--dm-border);
+}
+
+html.dark-mode .ui.table tr td,
+html.dark-mode .ui.table tr th,
+html.dark-mode .ui.celled.table tr td,
+html.dark-mode .ui.celled.table tr th {
+  border-color: var(--dm-border);
+}
+
+html.dark-mode .ui.basic.table {
+  background: transparent;
+  border-color: var(--dm-border);
+}
+
+html.dark-mode .ui.striped.table > tr:nth-child(2n),
+html.dark-mode .ui.striped.table tbody tr:nth-child(2n) {
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+html.dark-mode .ui.selectable.table tbody tr:hover,
+html.dark-mode .ui.table tbody tr td.selectable:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: var(--dm-text-strong) !important;
+}
+
+html.dark-mode .ui.table tr.active,
+html.dark-mode .ui.table td.active {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: var(--dm-text-strong) !important;
+}
+
+html.dark-mode .ui.table tr.positive,
+html.dark-mode .ui.table td.positive {
+  background: rgba(33, 186, 69, 0.14) !important;
+  color: #9fdcaa !important;
+}
+
+html.dark-mode .ui.table tr.negative,
+html.dark-mode .ui.table td.negative,
+html.dark-mode .ui.table tr.error,
+html.dark-mode .ui.table td.error {
+  background: rgba(219, 40, 40, 0.16) !important;
+  color: #f2a7a7 !important;
+}
+
+html.dark-mode .ui.table tr.warning,
+html.dark-mode .ui.table td.warning {
+  background: rgba(242, 192, 55, 0.14) !important;
+  color: #f2d78f !important;
+}
+
+html.dark-mode .ui.table tr.disabled td,
+html.dark-mode .ui.table tr td.disabled {
+  color: var(--dm-text-faint);
+}
+
+html.dark-mode .ui.definition.table tr td:first-child:not(.ignored),
+html.dark-mode .ui.definition.table tr td.definition {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--dm-text);
+}
+
+/* ---------- List ---------- */
+
+html.dark-mode .ui.list .list > .item .header,
+html.dark-mode .ui.list > .item .header {
+  color: var(--dm-text-strong);
+}
+
+html.dark-mode .ui.list .list > .item .description,
+html.dark-mode .ui.list > .item .description {
+  color: var(--dm-text-muted);
+}
+
+html.dark-mode .ui.divided.list > .item,
+html.dark-mode .ui.divided.list .list > .item,
+html.dark-mode .ui.celled.list > .item,
+html.dark-mode .ui.celled.list .list > .item {
+  border-color: var(--dm-border);
+}
+
+html.dark-mode .ui.selection.list .list > .item,
+html.dark-mode .ui.selection.list > .item {
+  color: var(--dm-text-muted);
+}
+
+html.dark-mode .ui.selection.list .list > .item:hover,
+html.dark-mode .ui.selection.list > .item:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--dm-text-strong);
+}
+
+html.dark-mode .ui.selection.list .list > .item.active,
+html.dark-mode .ui.selection.list > .item.active {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--dm-text-strong);
+}
+
+/* ---------- Feed ---------- */
+
+html.dark-mode .ui.feed > .event > .content .summary,
+html.dark-mode .ui.feed > .event > .content .extra.text {
+  color: var(--dm-text);
+}
+
+html.dark-mode .ui.feed > .event > .content .date,
+html.dark-mode .ui.feed > .event > .content .summary > .date,
+html.dark-mode .ui.feed > .event > .content .meta,
+html.dark-mode .ui.feed > .event > .content .meta .like,
+html.dark-mode .ui.feed > .event > .content .meta > .icon {
+  color: var(--dm-text-faint);
+}
+
+html.dark-mode .ui.feed > .event > .content .meta .like:hover .icon,
+html.dark-mode .ui.feed > .event > .content .meta > a:hover {
+  color: var(--dm-text);
+}
+
+html.dark-mode .ui.feed > .event > .content .extra.images img,
+html.dark-mode .ui.feed > .event > .label .icon {
+  color: var(--dm-text-muted);
+}
+
+/* ---------- Statistic ---------- */
+
+html.dark-mode
+  .ui.statistic:not(.inverted):not(.red):not(.orange):not(.yellow):not(.olive):not(.green):not(.teal):not(.blue):not(.violet):not(.purple):not(.pink):not(.brown):not(.grey):not(.black)
+  > .value,
+html.dark-mode
+  .ui.statistics:not(.inverted):not(.red):not(.orange):not(.yellow):not(.olive):not(.green):not(.teal):not(.blue):not(.violet):not(.purple):not(.pink):not(.brown):not(.grey):not(.black)
+  .statistic:not(.red):not(.orange):not(.yellow):not(.olive):not(.green):not(.teal):not(.blue):not(.violet):not(.purple):not(.pink):not(.brown):not(.grey):not(.black)
+  > .value {
+  color: var(--dm-text-strong);
+}
+
+html.dark-mode .ui.statistic:not(.inverted) > .label,
+html.dark-mode .ui.statistics:not(.inverted) .statistic > .label,
+html.dark-mode .ui.statistic:not(.inverted) > .text.value {
+  color: var(--dm-text);
+}
+
+/* ---------- Message ---------- */
+
+html.dark-mode .ui.message {
+  background: var(--dm-surface-2);
+  color: var(--dm-text);
+  box-shadow: 0 0 0 1px var(--dm-border-strong) inset, 0 0 0 0 transparent;
+}
+
+html.dark-mode .ui.message .header {
+  color: inherit;
+}
+
+html.dark-mode .ui.attached.message {
+  box-shadow: 0 0 0 1px var(--dm-border-strong) inset;
+}
+
+html.dark-mode .ui.info.message,
+html.dark-mode .ui.blue.message {
+  background: rgba(33, 133, 208, 0.16);
+  color: #9ccdf0;
+  box-shadow: 0 0 0 1px rgba(33, 133, 208, 0.45) inset, 0 0 0 0 transparent;
+}
+
+html.dark-mode .ui.warning.message,
+html.dark-mode .ui.yellow.message {
+  background: rgba(242, 192, 55, 0.13);
+  color: #f2d78f;
+  box-shadow: 0 0 0 1px rgba(242, 192, 55, 0.4) inset, 0 0 0 0 transparent;
+}
+
+html.dark-mode .ui.positive.message,
+html.dark-mode .ui.success.message,
+html.dark-mode .ui.green.message {
+  background: rgba(33, 186, 69, 0.13);
+  color: #9fdcaa;
+  box-shadow: 0 0 0 1px rgba(33, 186, 69, 0.4) inset, 0 0 0 0 transparent;
+}
+
+html.dark-mode .ui.negative.message,
+html.dark-mode .ui.error.message,
+html.dark-mode .ui.red.message {
+  background: rgba(219, 40, 40, 0.15);
+  color: #f2a7a7;
+  box-shadow: 0 0 0 1px rgba(219, 40, 40, 0.45) inset, 0 0 0 0 transparent;
+}
+
+/* ---------- Modal, Popup & Dimmer ---------- */
+
+html.dark-mode .ui.modal {
+  background: var(--dm-surface);
+}
+
+html.dark-mode .ui.modal > .header {
+  background: var(--dm-surface);
+  color: var(--dm-text-strong);
+  border-bottom-color: var(--dm-border);
+}
+
+html.dark-mode .ui.modal > .content {
+  background: var(--dm-surface);
+  color: var(--dm-text);
+}
+
+html.dark-mode .ui.modal > .actions {
+  background: var(--dm-surface-2);
+  border-top-color: var(--dm-border);
+}
+
+html.dark-mode .ui.modal > .close.inside,
+html.dark-mode .ui.fullscreen.modal > .close {
+  color: var(--dm-text);
+}
+
+html.dark-mode .ui.popup:not(.inverted) {
+  background: var(--dm-surface-3);
+  color: var(--dm-text);
+  border-color: var(--dm-border-strong);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+html.dark-mode .ui.popup:not(.inverted):before {
+  background: var(--dm-surface-3) !important;
+  box-shadow: 1px 1px 0 0 var(--dm-border-strong) !important;
+}
+
+html.dark-mode .ui.popup:not(.inverted) > .header {
+  color: var(--dm-text-strong);
+}
+
+html.dark-mode .ui.inverted.popup {
+  background: #3b3e44;
+}
+
+html.dark-mode .ui.inverted.popup:before {
+  background: #3b3e44 !important;
+}
+
+html.dark-mode .ui.inverted.dimmer {
+  background-color: rgba(20, 21, 23, 0.85);
+}
+
+html.dark-mode .ui.inverted.dimmer .ui.loader,
+html.dark-mode .ui.loader {
+  color: var(--dm-text);
+}
+
+html.dark-mode .ui.inverted.dimmer .ui.loader:before,
+html.dark-mode .ui.loader:before {
+  border-color: var(--dm-border-strong);
+}
+
+html.dark-mode .ui.inverted.dimmer .ui.loader:after,
+html.dark-mode .ui.loader:after {
+  border-color: var(--dm-text) transparent transparent;
+}
+
+/* ---------- Accordion, Divider, Progress ---------- */
+
+html.dark-mode .ui.accordion .title:not(.ui),
+html.dark-mode .ui.accordion .accordion .title ~ .content,
+html.dark-mode .ui.accordion .title ~ .content {
+  color: var(--dm-text);
+}
+
+html.dark-mode .ui.styled.accordion,
+html.dark-mode .ui.styled.accordion .accordion {
+  background: var(--dm-surface);
+  box-shadow: 0 0 0 1px var(--dm-border);
+}
+
+html.dark-mode .ui.styled.accordion .title,
+html.dark-mode .ui.styled.accordion .accordion .title {
+  color: var(--dm-text-muted);
+  border-top-color: var(--dm-border);
+}
+
+html.dark-mode .ui.styled.accordion .active.title,
+html.dark-mode .ui.styled.accordion .title:hover {
+  color: var(--dm-text-strong);
+}
+
+html.dark-mode .ui.divider:not(.vertical):not(.horizontal) {
+  border-top-color: var(--dm-border);
+  border-bottom-color: transparent;
+}
+
+html.dark-mode .ui.divider {
+  color: var(--dm-text);
+}
+
+html.dark-mode .ui.horizontal.divider:before,
+html.dark-mode .ui.horizontal.divider:after,
+html.dark-mode .ui.vertical.divider:before,
+html.dark-mode .ui.vertical.divider:after {
+  filter: invert(1);
+}
+
+html.dark-mode .ui.progress:not(.inverted) {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+html.dark-mode .ui.progress:not(.inverted) > .label {
+  color: var(--dm-text);
+}
+
+html.dark-mode .ui.progress:not(.inverted):not(.success):not(.warning):not(.error):not(.red):not(.orange):not(.yellow):not(.olive):not(.green):not(.teal):not(.blue):not(.violet):not(.purple):not(.pink):not(.brown):not(.grey):not(.black)
+  .bar {
+  background: #6b7079;
+}
+
+/* ---------- Misc ---------- */
+
+html.dark-mode i.grey.icon {
+  color: var(--dm-text-faint) !important;
+}
+
+html.dark-mode .ui.comments .comment .author,
+html.dark-mode .ui.comments .comment .text {
+  color: var(--dm-text);
+}
+
+html.dark-mode .ui.comments .comment .metadata {
+  color: var(--dm-text-faint);
+}
+
+/* ---------- Gaps found while testing ---------- */
+
+html.dark-mode .ui.attached.header,
+html.dark-mode .ui.block.header,
+html.dark-mode .ui.attached.block.header {
+  background: var(--dm-surface-2);
+  color: var(--dm-text-strong);
+  border-color: var(--dm-border);
+}
+
+html.dark-mode .ui.form select {
+  background: var(--dm-surface-2);
+  color: var(--dm-text);
+  border-color: var(--dm-border-strong);
+}
+
+/* Validation errors: Semantic's selectors here outrank ours, hence !important. */
+html.dark-mode .ui.form .field.error input,
+html.dark-mode .ui.form .field.error textarea,
+html.dark-mode .ui.form .field.error select,
+html.dark-mode .ui.form .fields.error .field input,
+html.dark-mode .ui.form .fields.error .field textarea,
+html.dark-mode .ui.form .field.error .ui.dropdown,
+html.dark-mode .ui.form .field.error .ui.dropdown .item {
+  background: rgba(219, 40, 40, 0.12) !important;
+  color: #f2a7a7 !important;
+  border-color: rgba(219, 40, 40, 0.55) !important;
+}
+
+html.dark-mode .ui.form .field.error input::placeholder,
+html.dark-mode .ui.form .field.error textarea::placeholder,
+html.dark-mode .ui.form .field.error .ui.dropdown .text {
+  color: rgba(242, 167, 167, 0.7) !important;
+}
+
+html.dark-mode .ui.form .field.error label,
+html.dark-mode .ui.form .fields.error .field label {
+  color: #f2a7a7;
+}
+
+html.dark-mode .ui.form .field .prompt.label {
+  background: var(--dm-surface-2) !important;
+  color: #f2a7a7 !important;
+  border-color: rgba(219, 40, 40, 0.55) !important;
+}
+
+html.dark-mode .ui.search > .results {
+  background: var(--dm-surface-2);
+  border-color: var(--dm-border-strong);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+html.dark-mode .ui.search > .results .result {
+  border-bottom-color: var(--dm-border);
+}
+
+html.dark-mode .ui.search > .results .result .title {
+  color: var(--dm-text);
+}
+
+html.dark-mode .ui.search > .results .result .description {
+  color: var(--dm-text-muted);
+}
+
+html.dark-mode .ui.search > .results .result:hover,
+html.dark-mode .ui.search > .results .result.active {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+html.dark-mode .ui.search > .results > .message .header {
+  color: var(--dm-text);
+}
+
+html.dark-mode .ui.stacked.segment:after,
+html.dark-mode .ui.stacked.segments:after,
+html.dark-mode .ui.piled.segment:after,
+html.dark-mode .ui.piled.segment:before,
+html.dark-mode .ui.piled.segments:after,
+html.dark-mode .ui.piled.segments:before {
+  background: var(--dm-surface-2);
+  border-top-color: var(--dm-border);
+}
+
+html.dark-mode .ui.sortable.table thead th:hover,
+html.dark-mode .ui.sortable.table thead th.sorted,
+html.dark-mode .ui.sortable.table thead th.sorted:hover {
+  background: var(--dm-surface-3);
+  color: var(--dm-text-strong);
+}
+
+html.dark-mode .ui.placeholder,
+html.dark-mode .ui.placeholder .line,
+html.dark-mode .ui.placeholder .line:after,
+html.dark-mode .ui.placeholder > :before,
+html.dark-mode .ui.placeholder .image.header:after {
+  background-color: var(--dm-surface);
+}
+
+/* Definition tables hide their empty corner cell with a page-coloured shadow. */
+html.dark-mode .ui.definition.table thead:not(.full-width) th:first-child {
+  background: transparent;
+  color: var(--dm-text-faint);
+  box-shadow: -1px -1px 0 1px var(--dm-bg);
+}
+
+html.dark-mode .ui.definition.table tfoot:not(.full-width) th:first-child {
+  background: transparent;
+  color: var(--dm-text-faint);
+  box-shadow: 1px 1px 0 1px var(--dm-bg);
+}
+
+/*
+ * Semantic's "secondary" and "black" colours are near-black (#1b1c1d), which
+ * disappears on a dark page. Render them as neutral light-on-dark instead.
+ */
+html.dark-mode .ui.basic.secondary.button,
+html.dark-mode .ui.basic.secondary.buttons .button,
+html.dark-mode .ui.basic.black.button,
+html.dark-mode .ui.basic.black.buttons .button {
+  color: var(--dm-text-muted) !important;
+  box-shadow: 0 0 0 1px var(--dm-border-strong) inset !important;
+}
+
+html.dark-mode .ui.basic.secondary.button:hover,
+html.dark-mode .ui.basic.secondary.button:focus,
+html.dark-mode .ui.basic.secondary.buttons .button:hover,
+html.dark-mode .ui.basic.black.button:hover,
+html.dark-mode .ui.basic.black.button:focus,
+html.dark-mode .ui.basic.black.buttons .button:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: var(--dm-text-strong) !important;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35) inset !important;
+}
+
+html.dark-mode .ui.secondary.button:not(.basic),
+html.dark-mode .ui.secondary.buttons .button:not(.basic),
+html.dark-mode .ui.black.button:not(.basic),
+html.dark-mode .ui.black.buttons .button:not(.basic) {
+  background-color: var(--dm-surface-4);
+  color: var(--dm-text-strong);
+}
+
+html.dark-mode .ui.secondary.button:not(.basic):hover,
+html.dark-mode .ui.secondary.buttons .button:not(.basic):hover,
+html.dark-mode .ui.black.button:not(.basic):hover,
+html.dark-mode .ui.black.buttons .button:not(.basic):hover {
+  background-color: #4a4e55;
+}
+
+html.dark-mode .ui.basic.black.label,
+html.dark-mode .ui.basic.secondary.label {
+  color: var(--dm-text) !important;
+  border-color: var(--dm-border-strong) !important;
+}
+
+html.dark-mode .ui.feed > .event > .content .meta a,
+html.dark-mode .ui.feed > .event > .content .meta > .icon {
+  color: var(--dm-text-faint);
+}
+
+html.dark-mode .ui.feed > .event > .content .meta a:hover,
+html.dark-mode .ui.feed > .event > .content .meta a:hover .icon,
+html.dark-mode .ui.feed > .event > .content .meta > .icon:hover {
+  color: var(--dm-text-strong);
+}
+
+html.dark-mode .ui.feed > .event > .content .meta > :after {
+  color: var(--dm-border-strong);
+}
