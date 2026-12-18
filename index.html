@@ -4,6 +4,22 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="theme-color" content="#5b92e5">
+    <meta name="color-scheme" content="light dark">
+    <script>
+      // Apply the saved (or OS) theme before first paint to avoid a white flash.
+      // Mirrors resolveTheme() in src/modules/theme.ts.
+      (function () {
+        try {
+          var stored = localStorage.getItem('muncoordinated-theme');
+          var dark = stored ? stored === 'dark'
+            : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (dark) {
+            document.documentElement.classList.add('dark-mode');
+            document.documentElement.style.colorScheme = 'dark';
+          }
+        } catch (e) {}
+      })();
+    </script>
     <meta name="google-site-verification" content="rzSQqMMLF20myNx7aEX7HRTTdp1LFOw3m40OJKaXE9U" />
     <!--
       manifest.json provides metadata used when your web app is added to the

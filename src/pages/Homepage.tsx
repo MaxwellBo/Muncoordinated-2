@@ -17,6 +17,7 @@ import {
 import { logClickCreateACommitteeButton, logClickLogInButton, logClickSignupButton } from '../modules/analytics';
 import Loading from '../components/Loading';
 import { ShareCapabilities } from '../components/share-hints';
+import ThemeToggle from '../components/ThemeToggle';
 
 const HomepageMedia = createMedia({
   breakpoints: {
@@ -134,6 +135,7 @@ class DesktopContainer extends React.Component<DesktopContainerProps, DesktopCon
                     Sign up
                   </Button>
                 </Menu.Item>
+                <ThemeToggle />
               </Container>
             </Menu>
             <HomepageHeading mobile={false} />
@@ -203,6 +205,7 @@ class MobileContainer extends React.Component<MobileContainerProps, MobileContai
                       Sign up
                     </Button>
                   </Menu.Item>
+                  <ThemeToggle />
                 </Menu>
               </Container>
               <HomepageHeading mobile={true} />
