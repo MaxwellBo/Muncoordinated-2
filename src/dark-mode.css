@@ -875,10 +875,6 @@ html.dark-mode i.grey.icon {
   color: var(--dm-text-faint) !important;
 }
 
-html.dark-mode i.black.icon {
-  color: var(--dm-text) !important;
-}
-
 html.dark-mode .ui.comments .comment .author,
 html.dark-mode .ui.comments .comment .text {
   color: var(--dm-text);
@@ -997,4 +993,63 @@ html.dark-mode .ui.definition.table tfoot:not(.full-width) th:first-child {
   background: transparent;
   color: var(--dm-text-faint);
   box-shadow: 1px 1px 0 1px var(--dm-bg);
+}
+
+/*
+ * Semantic's "secondary" and "black" colours are near-black (#1b1c1d), which
+ * disappears on a dark page. Render them as neutral light-on-dark instead.
+ */
+html.dark-mode .ui.basic.secondary.button,
+html.dark-mode .ui.basic.secondary.buttons .button,
+html.dark-mode .ui.basic.black.button,
+html.dark-mode .ui.basic.black.buttons .button {
+  color: var(--dm-text-muted) !important;
+  box-shadow: 0 0 0 1px var(--dm-border-strong) inset !important;
+}
+
+html.dark-mode .ui.basic.secondary.button:hover,
+html.dark-mode .ui.basic.secondary.button:focus,
+html.dark-mode .ui.basic.secondary.buttons .button:hover,
+html.dark-mode .ui.basic.black.button:hover,
+html.dark-mode .ui.basic.black.button:focus,
+html.dark-mode .ui.basic.black.buttons .button:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: var(--dm-text-strong) !important;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35) inset !important;
+}
+
+html.dark-mode .ui.secondary.button:not(.basic),
+html.dark-mode .ui.secondary.buttons .button:not(.basic),
+html.dark-mode .ui.black.button:not(.basic),
+html.dark-mode .ui.black.buttons .button:not(.basic) {
+  background-color: var(--dm-surface-4);
+  color: var(--dm-text-strong);
+}
+
+html.dark-mode .ui.secondary.button:not(.basic):hover,
+html.dark-mode .ui.secondary.buttons .button:not(.basic):hover,
+html.dark-mode .ui.black.button:not(.basic):hover,
+html.dark-mode .ui.black.buttons .button:not(.basic):hover {
+  background-color: #4a4e55;
+}
+
+html.dark-mode .ui.basic.black.label,
+html.dark-mode .ui.basic.secondary.label {
+  color: var(--dm-text) !important;
+  border-color: var(--dm-border-strong) !important;
+}
+
+html.dark-mode .ui.feed > .event > .content .meta a,
+html.dark-mode .ui.feed > .event > .content .meta > .icon {
+  color: var(--dm-text-faint);
+}
+
+html.dark-mode .ui.feed > .event > .content .meta a:hover,
+html.dark-mode .ui.feed > .event > .content .meta a:hover .icon,
+html.dark-mode .ui.feed > .event > .content .meta > .icon:hover {
+  color: var(--dm-text-strong);
+}
+
+html.dark-mode .ui.feed > .event > .content .meta > :after {
+  color: var(--dm-border-strong);
 }

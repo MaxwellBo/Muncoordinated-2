@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Icon, Menu, Popup } from 'semantic-ui-react';
+import { Menu, Popup } from 'semantic-ui-react';
 import { toggleTheme, useTheme } from '../modules/theme';
 
 /** A menu item that switches between light and dark mode. */
@@ -20,9 +20,8 @@ export function ThemeToggle() {
           onClick={toggleTheme}
           aria-label={label}
           aria-pressed={theme === 'dark'}
-        >
-          <Icon name={theme === 'dark' ? 'sun' : 'moon'} fitted />
-        </Menu.Item>
+          icon={theme === 'dark' ? 'sun' : 'moon'}
+        />
       }
     />
   );
